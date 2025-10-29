@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유튜브 건강 신호등 체크리스트</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        .traffic-light {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .light {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .red-light { background: #ff4757; }
+        .yellow-light { background: #ffa502; }
+        .green-light { background: #2ed573; }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px solid;
+        }
+        
+        .red-section {
+            background: #fff5f5;
+            border-color: #ff4757;
+        }
+        
+        .yellow-section {
+            background: #fffbf0;
+            border-color: #ffa502;
+        }
+        
+        .green-section {
+            background: #f0fff4;
+            border-color: #2ed573;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+        
+        .checkbox-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 30px;
+            height: 30px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .score-item {
+            background: white;
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            min-width: 120px;
+        }
+        
+        .plan-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+        
+        .plan-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .plan-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.1em;
+            transition: border-color 0.3s;
+        }
+        
+        .plan-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 18px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5em; }
+            .subtitle { font-size: 1em; }
+            .light { width: 60px; height: 60px; font-size: 2em; }
+            .section-title { font-size: 1.2em; }
+            .checkbox-item { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 유튜브 건강 신호등</h1>
+        <p class="subtitle">나의 유튜브 사용 습관을 체크해봐요!</p>
+        
+        <div class="traffic-light">
+            <div class="light red-light">🔴</div>
+            <div class="light yellow-light">🟡</div>
+            <div class="light green-light">🟢</div>
+        </div>
+        
+        <div class="section red-section">
+            <div class="section-title">
+                🔴 빨간불 (위험해요! 줄여야 해요)
+            </div>
+            <label class="checkbox-item">
+                <input type="checkbox" class="red-check" data-value="red">
+                <span>유튜브를 하루 2시간 넘게 본다</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="red-check" data-value="red">
+                <span>밤 12시 넘어서도 본다</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="red-check" data-value="red">
+                <span>무서운/폭력적인 영상을 자주 본다</span>
+            </label>
+        </div>
+        
+        <div class="section yellow-section">
+            <div class="section-title">
+                🟡 노란불 (조심해요! 생각해봐요)
+            </div>
+            <label class="checkbox-item">
+                <input type="checkbox" class="yellow-check" data-value="yellow">
+                <span>같은 종류의 영상만 계속 본다</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="yellow-check" data-value="yellow">
+                <span>추천 영상만 클릭한다</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="yellow-check" data-value="yellow">
+                <span>자극적인 제목에 자주 끌린다</span>
+            </label>
+        </div>
+        
+        <div class="section green-section">
+            <div class="section-title">
+                🟢 초록불 (좋아요! 계속해요)
+            </div>
+            <label class="checkbox-item">
+                <input type="checkbox" class="green-check" data-value="green">
+                <span>하루 1시간 이내로 본다</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="green-check" data-value="green">
+                <span>다양한 주제의 영상을 본다</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="green-check" data-value="green">
+                <span>좋은 영상을 친구와 공유한다</span>
+            </label>
+        </div>
+        
+        <div class="result-box" id="result">
+            <div>나의 유튜브 건강 점수</div>
+            <div class="score-display">
+                <div class="score-item">🔴 빨강: <span id="red-count">0</span>개</div>
+                <div class="score-item">🟡 노랑: <span id="yellow-count">0</span>개</div>
+                <div class="score-item">🟢 초록: <span id="green-count">0</span>개</div>
+            </div>
+            <div id="feedback"></div>
+        </div>
+        
+        <div class="plan-section">
+            <h3>📝 나의 실천 계획 3가지</h3>
+            <input type="text" class="plan-input" id="plan1" placeholder="1. 예) 하루 1시간만 유튜브 보기">
+            <input type="text" class="plan-input" id="plan2" placeholder="2. 예) 자극적인 제목 피하기">
+            <input type="text" class="plan-input" id="plan3" placeholder="3. 예) 다양한 영상 검색해서 보기">
+        </div>
+        
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="savePlan()">💾 실천계획 저장하기</button>
+            <button class="btn btn-secondary" onclick="resetAll()">🔄 다시 시작하기</button>
+        </div>
+    </div>
+    
+    <script>
+        function updateScore() {
+            const redCount = document.querySelectorAll('.red-check:checked').length;
+            const yellowCount = document.querySelectorAll('.yellow-check:checked').length;
+            const greenCount = document.querySelectorAll('.green-check:checked').length;
+            
+            document.getElementById('red-count').textContent = redCount;
+            document.getElementById('yellow-count').textContent = yellowCount;
+            document.getElementById('green-count').textContent = greenCount;
+            
+            let feedback = '';
+            
+            if (redCount >= 2) {
+                feedback = '⚠️ 위험! 유튜브 사용 습관을 바꿔야 해요!';
+            } else if (redCount === 1 || yellowCount >= 2) {
+                feedback = '⚡ 주의! 조금만 더 신경 쓰면 좋겠어요!';
+            } else if (greenCount >= 2) {
+                feedback = '🎉 훌륭해요! 건강한 유튜브 사용 습관이에요!';
+            } else {
+                feedback = '📊 체크리스트를 완성해주세요!';
+            }
+            
+            document.getElementById('feedback').textContent = feedback;
+        }
+        
+        function savePlan() {
+            const plan1 = document.getElementById('plan1').value;
+            const plan2 = document.getElementById('plan2').value;
+            const plan3 = document.getElementById('plan3').value;
+            
+            if (!plan1 && !plan2 && !plan3) {
+                alert('실천 계획을 최소 1개 이상 작성해주세요! 😊');
+                return;
+            }
+            
+            let message = '✅ 실천 계획이 저장되었어요!\n\n';
+            if (plan1) message += '1. ' + plan1 + '\n';
+            if (plan2) message += '2. ' + plan2 + '\n';
+            if (plan3) message += '3. ' + plan3 + '\n';
+            message += '\n화이팅! 💪';
+            
+            alert(message);
+        }
+        
+        function resetAll() {
+            if (confirm('모든 내용을 지우고 다시 시작할까요?')) {
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.getElementById('plan1').value = '';
+                document.getElementById('plan2').value = '';
+                document.getElementById('plan3').value = '';
+                updateScore();
+            }
+        }
+        
+        // 체크박스 변경 시 점수 업데이트
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', updateScore);
+        });
+        
+        // 초기 점수 표시
+        updateScore();
+    </script>
+</body>
+</html>
